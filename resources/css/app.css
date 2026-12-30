@@ -1,0 +1,58 @@
+@import 'tailwindcss';
+
+@theme {
+    --font-sans: 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+    --color-paper: #f5f6f3;
+    --color-line: #d9ddd5;
+    --color-ink: #18211d;
+    --color-muted: #58635d;
+    --color-brand: #0f5f4a;
+    --color-brand-dark: #0a4636;
+    --color-low: #a33b12;
+}
+
+@layer base {
+    body {
+        @apply bg-paper text-ink antialiased;
+    }
+    :focus-visible {
+        outline: 2px solid var(--color-brand);
+        outline-offset: 2px;
+    }
+    button:not(:disabled) {
+        cursor: pointer;
+    }
+}
+
+@layer components {
+    .btn {
+        @apply inline-flex min-h-10 items-center justify-center rounded-md border border-brand bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-dark disabled:opacity-60;
+    }
+    .btn-plain {
+        @apply inline-flex min-h-10 items-center justify-center rounded-md border border-line bg-white px-4 text-sm font-semibold hover:border-ink disabled:opacity-60;
+    }
+    .input {
+        @apply min-h-10 w-full rounded-md border border-[#8a948e] bg-white px-3 text-base sm:text-sm;
+    }
+    .panel {
+        @apply rounded-lg border border-line bg-white;
+    }
+    .link {
+        @apply font-medium text-brand underline underline-offset-2;
+    }
+    .table {
+        @apply w-full text-left text-sm;
+        th {
+            @apply border-b border-line px-3 py-2 font-semibold first:pl-4 whitespace-nowrap text-muted;
+        }
+        td {
+            @apply border-b border-line px-3 py-3 align-top first:pl-4;
+        }
+        tr:last-child td {
+            @apply border-b-0;
+        }
+        .num {
+            @apply text-right whitespace-nowrap tabular-nums;
+        }
+    }
+}
